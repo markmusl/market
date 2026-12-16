@@ -1,0 +1,73 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.main__products {
+  @include grid-columns(3);
+  gap: 3px;
+
+  width: 100%;
+  height: auto;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-height: 35px;
+
+  background-color: $color-gray-50;
+  border-radius: 25px;
+  padding: 15px 20px;
+  @include hoverable();
+
+  &__info {
+    display: flex;
+    flex-direction: row;
+    * {
+      text-transform: lowercase;
+    }
+  }
+
+  &__info {
+    display: flex;
+    justify-content: space-between;
+
+    width: 100%;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+  }
+
+  &__brand {
+    color: gray;
+  }
+
+  &__image {
+    max-height: 300px;
+  }
+
+  &__price {
+    background-color: rgb(235, 235, 235);
+    color: rgb(99, 99, 99);
+    border-radius: 5px;
+    font-size: 14px;
+    padding: 5px;
+    margin-top: $space-m;
+  }
+
+  &__specs {
+    margin-top: $space-s;
+
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+.downbar {
+  @include pill("bottom");
+}

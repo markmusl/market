@@ -1,0 +1,28 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+// Навбар: стеклянная пилюля сверху, кнопки по краям, лого по центру
+.navbar {
+  @include pill("top");
+  justify-content: center;
+  width: auto;
+
+  &__logo img {
+    @include center();
+    height: 25px;
+  }
+
+  #savedIcon {
+    height: 25px;
+  }
+
+  &__item {
+    border: $border-invisible;
+  }
+
+  & .button {
+    opacity: 80%;
+    background-color: black;
+    color: white;
+  }
+}

@@ -1,0 +1,28 @@
+@use "../variables" as *;
+
+// Матовое стекло: полупрозрачный фон, светлый блик сверху, тень и размытие.
+// ВНИМАНИЕ: параметр $tint сейчас не используется — фон задан $color-white-80.
+@mixin glass($tint: $glass-tint, $blur: $blur-glass) {
+  background-color: $color-white-80;
+  border: $border-width solid $color-black-10;
+  box-shadow:
+    inset 0 1px 0 $color-white-90,
+    $shadow-glass;
+
+  -webkit-backdrop-filter: blur($blur) saturate($saturate-glass);
+  backdrop-filter: blur($blur) saturate($saturate-glass);
+}
+
+// Кнопка внутри стекла: едва заметная подложка, при наведении — плотнее.
+// Подключай ПОСЛЕ hoverable: её фон при наведении перебивает фон hoverable.
+@mixin glass-chip {
+  background: rgba($color-white, $glass-chip-tint);
+  box-shadow: inset 0 1px 0 $color-white-70;
+
+  &:hover {
+    background: rgba($color-white, $glass-chip-tint-hover);
+    box-shadow:
+      inset 0 1px 0 $color-white,
+      $shadow-glass-chip;
+  }
+}

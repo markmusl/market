@@ -1,0 +1,32 @@
+@use "./colors" as *;
+
+// Анимации
+$transition-fast: 0.07s ease-out;
+
+// Стекло (миксин glass)
+$glass-tint: 0.45; // плотность белого: 0 — прозрачно, 1 — молоко
+$blur-glass: 12px;
+$glass-chip-tint: 0.2; // кнопки внутри стекла
+$glass-chip-tint-hover: 0.7;
+$saturate-glass: 180%;
+
+// Тени
+$shadow-m: 0px 10px 15px $color-black-05;
+// две тени: короткая плотная (контур у самого края) + длинная мягкая (парение)
+$shadow-glass:
+  0 2px 6px rgba(0, 0, 0, 0.06),
+  0 12px 32px rgba(0, 0, 0, 0.12);
+$shadow-glass-chip: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+// Готовые обводки
+$border-strong: 1px solid rgba(0, 0, 0, 0.1);
+$border-normal: 1px solid rgba(0, 0, 0, 0.08);
+$border-hovered: 1px solid rgba(0, 0, 0, 0.1);
+$border-invisible: 1px solid transparent; // держит место под обводку, но её не видно
+
+// Готовые обводки (светлые, для стекла)
+$border-glass-top: 1px solid rgba(255, 255, 255, $opacity-90);
+$border-glass-bottom: 1px solid rgba(255, 255, 255, $opacity-10);
+
+// Слои
+$z-navbar: 9999;

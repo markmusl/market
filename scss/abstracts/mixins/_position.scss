@@ -1,0 +1,9 @@
+// Центрирует элемент: его середина встаёт в точку (left: 50%, top: $top).
+// $position: absolute — от ближайшего позиционированного родителя,
+//            fixed    — от окна браузера.
+@mixin center($position: absolute, $top: 50%) {
+  position: $position;
+  top: $top;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

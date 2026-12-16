@@ -1,0 +1,12 @@
+// Шрифт
+$font-family-name: "ABCFavorit";
+$font-family-base: $font-family-name, sans-serif;
+
+// Начертания (соответствуют файлам в materials/fonts)
+$font-weight-light: 300;
+$font-weight-book: 350;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+
+// Межбуквенный интервал
+$letter-spacing-base: -0.05em;

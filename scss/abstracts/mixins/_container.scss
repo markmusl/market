@@ -1,0 +1,40 @@
+@use "./flex" as *;
+@use "./glass" as *;
+@use "./position" as *;
+@use "./hover" as *;
+@use "../variables/" as *;
+
+@mixin pill($position: "top") {
+  @if ($position == "top") {
+    @include center(fixed, 5%);
+  } @else if ($position == "bottom") {
+    @include center(fixed, 95%);
+  } @else {
+    display: none;
+  }
+  z-index: $z-navbar;
+
+  @include flex(center, center, row);
+
+  width: auto;
+  height: auto;
+  padding: $space-xs;
+
+  border-radius: $radius-l;
+  @include glass();
+
+  &__group {
+    @include flex(center, center, row);
+  }
+
+  &__item {
+    padding: 10px 20px;
+    font-size: $font-size-s;
+
+    border-radius: $radius-pill;
+
+    // порядок важен: glass-chip перебивает фон hoverable при наведении
+    @include hoverable("button", $scale-button);
+    @include glass-chip();
+  }
+}

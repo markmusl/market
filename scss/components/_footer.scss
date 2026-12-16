@@ -1,0 +1,45 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.footer {
+  @include flex(center, center, column);
+  gap: 75px;
+
+  margin-top: 500px;
+
+  &__info {
+    @include flex(center, center, column);
+    gap: $space-gap;
+  }
+
+  &__socials {
+    @include flex(center, center, row);
+    gap: $space-gap;
+  }
+
+  &__link {
+    @include flex(center, center);
+
+    width: 45px;
+    height: 45px;
+
+    background-color: $color-gray-50;
+    border-radius: $radius-m;
+
+    @include hoverable("button", $scale-button);
+
+    & .icon {
+      height: 70%;
+    }
+  }
+
+  &__legal {
+    @include flex(center, center, row);
+    gap: 25px;
+
+    &__link {
+      font-size: 14px;
+      text-transform: lowercase;
+    }
+  }
+}

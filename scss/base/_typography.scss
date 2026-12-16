@@ -1,0 +1,34 @@
+@use "../abstracts/variables" as *;
+
+* {
+  letter-spacing: $letter-spacing-base;
+}
+
+h1 {
+  font-size: $font-size-l;
+}
+
+h2 {
+  font-size: $font-size-m;
+}
+
+h3 {
+  font-size: $font-size-s;
+}
+
+p {
+  max-width: 750px;
+
+  font-size: $font-size-s;
+}
+
+a {
+  font-size: $font-size-s;
+  color: $color-text-link;
+
+  &:hover {
+    color: $color-black;
+
+    cursor: pointer;
+  }
+}

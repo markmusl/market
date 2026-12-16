@@ -1,0 +1,33 @@
+@use "../variables" as *;
+
+// Интерактивный элемент: при наведении появляется фон, обводка темнеет,
+// элемент слегка уменьшается.
+// $type: "card"   — карточка, видна всегда;
+//        "button" — полупрозрачная (60%), при наведении проявляется.
+// Миксин сам задаёт color, border, opacity и transition —
+// в правиле, где он подключён, эти свойства не пиши.
+@mixin hoverable($type: "card", $scale: $scale-container) {
+  color: $color-black;
+
+  border: $border-normal;
+  @if ($type == "button") {
+    opacity: 60%;
+  }
+
+  transition: $transition-fast;
+
+  &:hover {
+    @if ($type == "button") {
+      opacity: 100%;
+    }
+    background-color: $color-gray-100;
+    border: $border-hovered;
+
+    cursor: pointer;
+    transform: scale($scale);
+
+    .icon {
+      opacity: 100%;
+    }
+  }
+}

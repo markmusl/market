@@ -1,0 +1,23 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.section {
+  &__content {
+    height: 95vh;
+    width: 100%;
+    background-color: white;
+    border-radius: 10px;
+  }
+
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: $space-s;
+
+  &__title {
+    margin: 0 0 $space-s 25px;
+  }
+}

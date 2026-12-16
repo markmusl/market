@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as *;
+
+@font-face {
+  font-family: $font-family-name;
+  font-weight: $font-weight-light;
+  font-style: normal;
+  font-display: swap;
+  src: url("/materials/fonts/ABCFavoritTrial-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: $font-family-name;
+  font-weight: $font-weight-book;
+  font-style: normal;
+  font-display: swap;
+  src: url("/materials/fonts/ABCFavoritTrial-Book.otf") format("opentype");
+}
+
+@font-face {
+  font-family: $font-family-name;
+  font-weight: $font-weight-regular;
+  font-style: normal;
+  font-display: swap;
+  src: url("/materials/fonts/ABCFavoritTrial-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: $font-family-name;
+  font-weight: $font-weight-medium;
+  font-style: normal;
+  font-display: swap;
+  src: url("/materials/fonts/ABCFavoritTrial-Medium.otf") format("opentype");
+}

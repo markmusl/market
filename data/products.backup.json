@@ -1,0 +1,79 @@
+[
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Apple",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  },
+
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Nothing",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  },
+
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Nothing",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  },
+
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Nothing",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  },
+
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Nothing",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  },
+
+  {
+    "fileName": "airm3.png",
+
+    "brand": "Nothing",
+    "name": "MacBook",
+    "year": 2023,
+
+    "ram": 8,
+    "ssd": 512,
+
+    "price": 1249
+  }
+]
