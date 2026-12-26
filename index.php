@@ -1,3 +1,7 @@
+<?php 
+require __DIR__ . './api/connection.php';
+?>
+
 <!doctype html>
 <html lang="en">
   <head>

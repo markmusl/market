@@ -10,7 +10,7 @@ export async function loadProducts() {
 
   const productsContainer = document.getElementById("productsContainer");
   const brandsBar = document.getElementById("downbar");
-  const filePath = "/materials/images/products";
+  const filePath = "./materials/images/products";
 
   var counter = 0;
 

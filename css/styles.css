@@ -93,28 +93,28 @@ a {
   font-weight: 300;
   font-style: normal;
   font-display: swap;
-  src: url("/materials/fonts/ABCFavoritTrial-Light.otf") format("opentype");
+  src: url("../materials/fonts/ABCFavoritTrial-Light.otf") format("opentype");
 }
 @font-face {
   font-family: "ABCFavorit";
   font-weight: 350;
   font-style: normal;
   font-display: swap;
-  src: url("/materials/fonts/ABCFavoritTrial-Book.otf") format("opentype");
+  src: url("../materials/fonts/ABCFavoritTrial-Book.otf") format("opentype");
 }
 @font-face {
   font-family: "ABCFavorit";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("/materials/fonts/ABCFavoritTrial-Regular.otf") format("opentype");
+  src: url("../materials/fonts/ABCFavoritTrial-Regular.otf") format("opentype");
 }
 @font-face {
   font-family: "ABCFavorit";
   font-weight: 500;
   font-style: normal;
   font-display: swap;
-  src: url("/materials/fonts/ABCFavoritTrial-Medium.otf") format("opentype");
+  src: url("../materials/fonts/ABCFavoritTrial-Medium.otf") format("opentype");
 }
 body {
   width: 100%;
@@ -204,15 +204,12 @@ a:hover {
   padding: 10px 20px;
   font-size: 16px;
   border-radius: 500px;
-  color: #000;
+  opacity: 75%;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  opacity: 60%;
   transition: 0.07s ease-out;
 }
 .navbar__item:hover {
   opacity: 100%;
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transform: scale(1.01);
 }
@@ -225,11 +222,11 @@ a:hover {
 }
 .navbar__item:hover {
   background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 .navbar {
   justify-content: center;
   width: auto;
+  padding-left: 25px;
 }
 .navbar__logo img {
   position: absolute;
@@ -281,15 +278,12 @@ a:hover {
   height: 45px;
   background-color: rgb(250, 250, 250);
   border-radius: 10px;
-  color: #000;
+  opacity: 75%;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  opacity: 60%;
   transition: 0.07s ease-out;
 }
 .footer__link:hover {
   opacity: 100%;
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transform: scale(1.01);
 }
@@ -328,13 +322,11 @@ a:hover {
   background-color: rgb(250, 250, 250);
   border-radius: 25px;
   padding: 15px 20px;
-  color: #000;
+  opacity: 75%;
   border: 1px solid rgba(0, 0, 0, 0.08);
   transition: 0.07s ease-out;
 }
 .item:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transform: scale(1.01);
 }
@@ -407,15 +399,12 @@ a:hover {
   padding: 10px 20px;
   font-size: 16px;
   border-radius: 500px;
-  color: #000;
+  opacity: 75%;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  opacity: 60%;
   transition: 0.07s ease-out;
 }
 .downbar__item:hover {
   opacity: 100%;
-  background-color: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transform: scale(1.01);
 }
@@ -428,5 +417,4 @@ a:hover {
 }
 .downbar__item:hover {
   background: rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0, 0, 0, 0.08);
 }/*# sourceMappingURL=styles.css.map */
