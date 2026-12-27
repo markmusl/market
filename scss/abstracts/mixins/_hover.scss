@@ -1,7 +1,7 @@
 @use "../variables" as *;
 
 @mixin hoverable($type: "card", $scale: $scale-container) {
-  opacity: 75%;
+  // opacity: 75%;
   border: $border-normal;
   transition: $transition-fast;
 

@@ -2,10 +2,10 @@ var brandsList = {};
 
 // true = карточки из JS рендерятся, но спрятаны (.hidden из _reset.scss).
 // Пока верстаешь статичную карточку в catalog.html. Поставь false, чтобы вернуть.
-const HIDE_JS_CARDS = true;
+const HIDE_JS_CARDS = false;
 
 export async function loadProducts() {
-  const response = await fetch("./data/products.json");
+  const response = await fetch("./api/products.php");
   const productsList = await response.json();
 
   const productsContainer = document.getElementById("productsContainer");
@@ -32,12 +32,16 @@ export async function loadProducts() {
     productsContainer.innerHTML += `
     <div class="item${HIDE_JS_CARDS ? " hidden" : ""}">
       <img class="item__image" src="${filePath}/${product.fileName}" />
-      <div class="item__group">
-        <h5 class="item__year">${product.year}</h5>
-        <h1 class="item__name">${product.name}</h1>
+
+      <div class="item__info">
+        <div class="item__group">
+          <h3 class="item__name">${product.name}</h3>
+          <h4 class="item__brand">${product.brand}</h4>
+        </div>
+
+        <div class="item__price">€${product.price}</div>
       </div>
-      <p class="item__specs">${product.ssd}GB · ${product.ram}GB</p>
-      <div class="item__price">$${product.price}</div>
-    </div>`;
+    </div>
+    `;
   });
 }

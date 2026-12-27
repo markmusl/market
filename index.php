@@ -1,7 +1,3 @@
-<?php 
-require __DIR__ . './api/connection.php';
-?>
-
 <!doctype html>
 <html lang="en">
   <head>
@@ -35,7 +31,7 @@ require __DIR__ . './api/connection.php';
     <link
       rel="icon"
       type="image/png"
-      sizes="48x48"
+      sizes="48x48"ы
       href="./materials/branding/favicon/favicon-white-48.png?v=2"
       media="(prefers-color-scheme: dark)"
     />
