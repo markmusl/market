@@ -1,20 +1,28 @@
 @use "../variables" as *;
 
 @mixin hoverable($type: "card", $scale: $scale-container) {
-  // opacity: 75%;
-  border: $border-normal;
+  cursor: pointer;
   transition: $transition-fast;
 
-  &:hover {
-    @if ($type == "button") {
+  @if ($type == "card") {
+    background-color: $color-gray-50;
+    border: $border-normal;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-white;
+      box-shadow: $shadow-m;
+      transform: scale($scale);
+    }
+  } @else if ($type == "button") {
+    opacity: 80%;
+
+    &:hover,
+    &:focus-visible {
       opacity: 100%;
+      transform: scale($scale);
     }
 
-    cursor: pointer;
-    transform: scale($scale);
 
-    .icon {
-      opacity: 100%;
-    }
   }
 }

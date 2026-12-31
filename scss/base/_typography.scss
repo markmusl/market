@@ -5,7 +5,7 @@
 }
 
 h1 {
-  font-size: $font-size-l;
+  font-size: $font-size-xl;
 }
 
 h2 {
@@ -25,6 +25,7 @@ p {
 a {
   font-size: $font-size-s;
   color: $color-text-link;
+  transition: $transition-fast;
 
   &:hover {
     color: $color-black;

@@ -1,0 +1,81 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.login,
+.register {
+  * {
+    transition: $transition-fast;
+  }
+
+  @include flex(center, center, column);
+
+  &__form {
+    @include flex(center, center, column);
+    gap: 25px;
+  }
+
+  &__group {
+    @include flex(center, center, column);
+    gap: 8px;
+  }
+
+  &__input,
+  &__button {
+    border-radius: 500px;
+    border: none;
+    padding: 10px 15px;
+    width: 250px;
+  }
+
+  &__logo {
+    height: 100px;
+  }
+
+  // поле ввода: та же логика, что у поиска в навбаре —
+  // тонкая обводка в покое, белый фон и чёрная обводка в фокусе
+  &__input {
+    height: 48px;
+    padding: 0 $space-m;
+
+    background-color: $color-white-70;
+    border: $border-normal;
+    outline: none; // фокус показывает чёрная обводка
+
+    transition: $transition-fast;
+
+    &::placeholder {
+      color: $color-text-muted;
+      opacity: 1; // Firefox сам приглушает подсказку, отключаем
+    }
+
+    &:hover {
+      background-color: $color-white;
+      border-color: rgba($color-black, 0.2);
+    }
+
+    // стоит после :hover, чтобы в фокусе обводка оставалась чёрной и под курсором
+    &:focus {
+      background-color: $color-white;
+      border-color: $color-black;
+      box-shadow: $shadow-m;
+    }
+
+    // автозаполнение: браузер красит поле в свой цвет, background его не перебивает,
+    // поэтому закрываем его белой тенью внутрь
+    &:-webkit-autofill {
+      box-shadow: inset 0 0 0 50px $color-white;
+      -webkit-text-fill-color: $color-black;
+    }
+  }
+
+  &__button {
+    background-color: $color-white;
+    @include hoverable("button", $scale-button);
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-black;
+      color: $color-white;
+    }
+  }
+}

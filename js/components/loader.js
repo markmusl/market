@@ -1,9 +1,6 @@
 export async function loadComponent(placeID, component) {
   const place = document.getElementById(placeID);
   const response = await fetch(component);
-  if (!response.ok) {
-    throw new Error(`loading failed: ${component}`);
-  }
   const html = await response.text();
   place.innerHTML = html;
 }
@@ -23,4 +20,3 @@ export function initNavigation() {
   });
 }
 
-await loadComponent("page", "./html/pages/home.html");

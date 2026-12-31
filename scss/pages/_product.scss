@@ -1,0 +1,56 @@
+@use "../abstracts/mixins/" as *;
+
+.product {
+  @include flex(center, center, row);
+  gap: 0;
+
+  &__cover {
+    position: absolute;
+    transform: translateX(-50%);
+    left: 50%;
+    top: 20%;
+
+    object-fit: cover;
+
+    height: 650px;
+    width: fit-content;
+  }
+
+  &__info {
+    @include flex(space-between, left, row);
+    width: 100%;
+    padding: 0 150px;
+    gap: 10px;
+  }
+
+  &__group {
+    &.info {
+      @include flex(flex-start, center, column);
+    }
+
+    &.actions {
+      @include flex(flex-end, center, row);
+      gap: 2px;
+    }
+  }
+
+  .actions {
+    &__button {
+      border: none;
+      border-radius: 500px;
+      width: fit-content;
+      padding: 10px;
+
+      @include hoverable();
+      &:active {
+        transform: scale(0.95);
+      }
+
+      .icon {
+        &__image {
+          height: 20px;
+        }
+      }
+    }
+  }
+}

@@ -13,13 +13,20 @@
   backdrop-filter: blur($blur) saturate($saturate-glass);
 }
 
-// Кнопка внутри стекла: едва заметная подложка, при наведении — плотнее.
+// Кнопка внутри стекла: едва заметная подложка, при наведении — темнее
+// (белое на белом стекле не видно).
 // Подключай ПОСЛЕ hoverable: её фон при наведении перебивает фон hoverable.
 @mixin glass-chip {
   background: rgba($color-white, $glass-chip-tint);
   box-shadow: inset 0 1px 0 $color-white-70;
 
   &:hover {
-    background: rgba($color-white, $glass-chip-tint-hover);
+    background: $color-black-05;
+  }
+
+  &.active {
+    background-color: black;
+    color: white;
+    border: none;
   }
 }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>market | цвета и иконки</title>
+    <style>
+      @font-face { font-family: "ABCFavorit"; font-weight: 300; src: url("../fonts/ABCFavoritTrial-Light.otf"); }
+      * { box-sizing: border-box; margin: 0; }
+      body { padding: 40px 24px; background: #ebebeb; color: #000; font: 300 16px/1.4 "ABCFavorit", sans-serif; letter-spacing: -0.05em; }
+      main { max-width: 1200px; margin: 0 auto; }
+      h1 { font-size: 32px; font-weight: 300; }
+      h2 { margin: 36px 0 10px; font-size: 24px; font-weight: 300; }
+      p { max-width: 650px; color: #5f5f5f; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 3px; }
+      .colors { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+      .cell { padding: 18px 16px; background: #fafafa; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 15px; }
+      .cell img { display: block; height: 24px; margin-bottom: 14px; }
+      .swatch { height: 70px; margin-bottom: 12px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 10px; }
+      .note { color: #5f5f5f; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>цвета и иконки</h1>
+      <p>Имя под иконкой это имя файла в materials/icons/ui. Толщина линии 1.3 на сетке 24.</p>
+
+      <h2>цвета: основные</h2>
+      <div class="grid colors">
+        <div class="cell"><div class="swatch" style="background: #000000"></div>#000000<div class="note">$color-black<br />текст, главная кнопка «sign in»</div></div>
+        <div class="cell"><div class="swatch" style="background: #ffffff"></div>#ffffff<div class="note">$color-white<br />карточка при наведении, поля, градиент под навбаром</div></div>
+        <div class="cell"><div class="swatch" style="background: #ebebeb"></div>#ebebeb<div class="note">вписан вручную<br />фон страницы, плашки цены и продавца</div></div>
+      </div>
+
+      <h2>цвета: второстепенные</h2>
+      <div class="grid colors">
+        <div class="cell"><div class="swatch" style="background: #fafafa"></div>#fafafa<div class="note">$color-gray-50<br />карточка в покое, иконки футера</div></div>
+        <div class="cell"><div class="swatch" style="background: rgba(255,255,255,.8)"></div>rgba(255,255,255,.8)<div class="note">$color-white-80<br />стекло навбара и брендов</div></div>
+        <div class="cell"><div class="swatch" style="background: #808080"></div>#808080<div class="note">$color-text-link<br />ссылки, бренд на карточке</div></div>
+        <div class="cell"><div class="swatch" style="background: #5f5f5f"></div>#5f5f5f<div class="note">вписан вручную<br />текст цены и продавца</div></div>
+      </div>
+
+      <h2>цвета: служебные</h2>
+      <div class="grid colors">
+        <div class="cell"><div class="swatch" style="background: rgba(0,0,0,.1)"></div>rgba(0,0,0,.1)<div class="note">$color-black-10<br />обводка стекла</div></div>
+        <div class="cell"><div class="swatch" style="background: rgba(0,0,0,.08)"></div>rgba(0,0,0,.08)<div class="note">$border-normal<br />обводка карточки</div></div>
+        <div class="cell"><div class="swatch" style="background: rgba(0,0,0,.05)"></div>rgba(0,0,0,.05)<div class="note">$color-black-05<br />ховер кнопок, тень карточки</div></div>
+      </div>
+
+      <h2>навигация</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/home.svg" alt="" />home<div class="note">home</div></div>
+        <div class="cell"><img src="./ui/catalog.svg" alt="" />catalog<div class="note">каталог</div></div>
+        <div class="cell"><img src="./ui/brands.svg" alt="" />brands<div class="note">бренды</div></div>
+        <div class="cell"><img src="./ui/menu.svg" alt="" />menu<div class="note">меню на телефоне</div></div>
+        <div class="cell"><img src="./ui/search.svg" alt="" />search<div class="note">поиск</div></div>
+        <div class="cell"><img src="./ui/filter.svg" alt="" />filter<div class="note">фильтры</div></div>
+        <div class="cell"><img src="./ui/sort.svg" alt="" />sort<div class="note">сортировка</div></div>
+      </div>
+
+      <h2>покупка</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/heart.svg" alt="" />heart<div class="note">сохранить</div></div>
+        <div class="cell"><img src="./ui/heart.fill.svg" alt="" />heart.fill<div class="note">сохранено</div></div>
+        <div class="cell"><img src="./ui/cart.svg" alt="" />cart<div class="note">корзина</div></div>
+        <div class="cell"><img src="./ui/card.svg" alt="" />card<div class="note">оплата</div></div>
+        <div class="cell"><img src="./ui/delivery.svg" alt="" />delivery<div class="note">доставка</div></div>
+        <div class="cell"><img src="./ui/package.svg" alt="" />package<div class="note">заказ</div></div>
+        <div class="cell"><img src="./ui/message.svg" alt="" />message<div class="note">написать продавцу</div></div>
+        <div class="cell"><img src="./ui/share.svg" alt="" />share<div class="note">поделиться</div></div>
+      </div>
+
+      <h2>продавец и доверие</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/person.svg" alt="" />person<div class="note">продавец</div></div>
+        <div class="cell"><img src="./ui/store.svg" alt="" />store<div class="note">магазин</div></div>
+        <div class="cell"><img src="./ui/sell.svg" alt="" />sell<div class="note">продать</div></div>
+        <div class="cell"><img src="./ui/camera.svg" alt="" />camera<div class="note">фото товара</div></div>
+        <div class="cell"><img src="./ui/pin.svg" alt="" />pin<div class="note">город</div></div>
+        <div class="cell"><img src="./ui/star.svg" alt="" />star<div class="note">рейтинг</div></div>
+        <div class="cell"><img src="./ui/star.fill.svg" alt="" />star.fill<div class="note">рейтинг, полная</div></div>
+        <div class="cell"><img src="./ui/shield.svg" alt="" />shield<div class="note">гарантия</div></div>
+      </div>
+
+      <h2>характеристики</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/laptop.svg" alt="" />laptop<div class="note">ноутбук</div></div>
+        <div class="cell"><img src="./ui/phone.svg" alt="" />phone<div class="note">телефон</div></div>
+        <div class="cell"><img src="./ui/monitor.svg" alt="" />monitor<div class="note">монитор</div></div>
+        <div class="cell"><img src="./ui/headphones.svg" alt="" />headphones<div class="note">наушники</div></div>
+        <div class="cell"><img src="./ui/ram.svg" alt="" />ram<div class="note">ram</div></div>
+        <div class="cell"><img src="./ui/ssd.svg" alt="" />ssd<div class="note">ssd</div></div>
+        <div class="cell"><img src="./ui/cpu.svg" alt="" />cpu<div class="note">процессор</div></div>
+        <div class="cell"><img src="./ui/calendar.svg" alt="" />calendar<div class="note">год</div></div>
+      </div>
+
+      <h2>аккаунт</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/login.svg" alt="" />login<div class="note">войти</div></div>
+        <div class="cell"><img src="./ui/logout.svg" alt="" />logout<div class="note">выйти</div></div>
+        <div class="cell"><img src="./ui/mail.svg" alt="" />mail<div class="note">email</div></div>
+        <div class="cell"><img src="./ui/lock.svg" alt="" />lock<div class="note">пароль</div></div>
+        <div class="cell"><img src="./ui/eye.svg" alt="" />eye<div class="note">показать пароль</div></div>
+        <div class="cell"><img src="./ui/eye.off.svg" alt="" />eye.off<div class="note">скрыть пароль</div></div>
+        <div class="cell"><img src="./ui/bell.svg" alt="" />bell<div class="note">уведомления</div></div>
+        <div class="cell"><img src="./ui/settings.svg" alt="" />settings<div class="note">настройки</div></div>
+      </div>
+
+      <h2>действия</h2>
+      <div class="grid">
+        <div class="cell"><img src="./ui/close.svg" alt="" />close<div class="note">закрыть</div></div>
+        <div class="cell"><img src="./ui/check.svg" alt="" />check<div class="note">готово</div></div>
+        <div class="cell"><img src="./ui/minus.svg" alt="" />minus<div class="note">меньше</div></div>
+        <div class="cell"><img src="./ui/edit.svg" alt="" />edit<div class="note">изменить</div></div>
+        <div class="cell"><img src="./ui/trash.svg" alt="" />trash<div class="note">удалить</div></div>
+        <div class="cell"><img src="./ui/left.svg" alt="" />left<div class="note">назад</div></div>
+        <div class="cell"><img src="./ui/right.svg" alt="" />right<div class="note">вперёд</div></div>
+        <div class="cell"><img src="./ui/up.svg" alt="" />up<div class="note">свернуть</div></div>
+        <div class="cell"><img src="./ui/down.svg" alt="" />down<div class="note">раскрыть</div></div>
+        <div class="cell"><img src="./ui/info.svg" alt="" />info<div class="note">подсказка</div></div>
+        <div class="cell"><img src="./ui/alert.svg" alt="" />alert<div class="note">ошибка</div></div>
+      </div>
+    </main>
+  </body>
+</html>

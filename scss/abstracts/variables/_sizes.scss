@@ -3,6 +3,7 @@ $font-size-xs: 12px;
 $font-size-s: 16px;
 $font-size-m: 24px;
 $font-size-l: 32px;
+$font-size-xl: 48px;
 
 // Отступы (padding / margin / gap)
 $space-gap: 5px; // зазор между соседними элементами
@@ -18,6 +19,11 @@ $radius-m: 10px;
 $radius-s: 15px;
 $radius-l: 50px;
 $radius-pill: 500px;
+$radius-card: 25px;
+
+// Навбар
+$navbar-height: 54px;
+$search-width: 360px;
 
 // Обводки
 $border-width: 1px;

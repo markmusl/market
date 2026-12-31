@@ -1,0 +1,68 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+// Переход между страницами. Классы на body ставит js/components/transition.js.
+//
+// Анимируем детей .main, а не сам .main: внутри лежит .downbar с position: fixed,
+// а filter на родителе отвязал бы её от окна, и панель прыгала бы.
+// scale вместо transform: scale() — чтобы не затереть translate у .downbar.
+.main > *,
+.footer {
+  transition:
+    opacity $transition-page-enter,
+    filter $transition-page-enter,
+    scale $transition-page-enter;
+}
+
+.body--leaving,
+.body--entering {
+  .main > *,
+  .footer {
+    opacity: 0;
+    filter: blur($blur-page);
+    scale: $scale-page;
+  }
+}
+
+.body--leaving {
+  .main > *,
+  .footer {
+    transition:
+      opacity $transition-page-leave,
+      filter $transition-page-leave,
+      scale $transition-page-leave;
+  }
+}
+
+.body--entering {
+  .main > *,
+  .footer {
+    transition: none;
+  }
+}
+
+// ---------- Блюр для отдельных элементов ----------
+
+// Кадры для миксина blur-in. Конца (to) нет специально:
+// браузер сам доведёт элемент до его обычного вида.
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur($blur-page);
+    scale: $scale-page;
+  }
+}
+
+// карточки при прокрутке, классы ставит js/components/blur.js
+.blur--wait {
+  opacity: 0;
+}
+
+.blur--in {
+  @include blur-in();
+}
+
+// сообщение формы: проявляется, когда JS впишет в него текст
+.auth-message:not(:empty) {
+  @include blur-in();
+}

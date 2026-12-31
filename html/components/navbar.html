@@ -1,16 +1,23 @@
 <div class="navbar__group">
-  <a class="navbar__item" href="#/home">home</a>
+  <a class="navbar__item" href="#/home"
+    ><img class="icon" src="/materials/branding/icon__black.png" />
+  </a>
   <a class="navbar__item" href="#/catalog">catalog</a>
-  <a class="navbar__item" href="#/brands">brands</a>
 </div>
 
-<a class="navbar__logo hidden" href="#/home">
-  <img src="./materials/branding/logo__black.png" />
-</a>
+<label class="navbar__search">
+  <img class="icon" src="./materials/icons/ui/search.svg" alt="" />
+  <input
+    class="navbar__input"
+    placeholder="search products..."
+    aria-label="search products"
+  />
+</label>
 
 <div class="navbar__group">
-  <a class="navbar__item hidden" href="#/saved">
+  <a class="navbar__item" id="savedIcon" href="#/saved">
     <img class="icon" id="savedIcon" src="./materials/icons/ui/heart.svg" />
   </a>
+
   <a class="navbar__item button" href="#/login">sign in</a>
 </div>

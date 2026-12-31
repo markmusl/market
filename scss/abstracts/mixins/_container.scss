@@ -4,6 +4,18 @@
 @use "./hover" as *;
 @use "../variables/" as *;
 
+// Кнопка внутри стеклянной капсулы (навбар и нижняя панель).
+@mixin pill-item {
+  padding: 10px 15px;
+  font-size: $font-size-s;
+
+  border-radius: $radius-pill;
+
+  // порядок важен: glass-chip перебивает фон hoverable при наведении
+  @include hoverable("button", $scale-button);
+  @include glass-chip();
+}
+
 @mixin pill($position: "top") {
   @if ($position == "top") {
     @include center(fixed, 5%);
@@ -28,13 +40,6 @@
   }
 
   &__item {
-    padding: 10px 20px;
-    font-size: $font-size-s;
-
-    border-radius: $radius-pill;
-
-    // порядок важен: glass-chip перебивает фон hoverable при наведении
-    @include hoverable("button", $scale-button);
-    @include glass-chip();
+    @include pill-item();
   }
 }

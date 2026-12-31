@@ -1,0 +1,44 @@
+<section class="section register">
+  <form class="register__form" data-auth="register">
+    <div class="register__group">
+      <h1 class="register__emoji">👋</h1>
+      <h1 class="register__heading" id="regHeading"></h1>
+    </div>
+
+    <input
+      class="register__input hidden"
+      type="email"
+      name="email"
+      placeholder="email"
+      id="regStepOne"
+    />
+
+    <input
+      class="register__input"
+      type="text"
+      placeholder="name"
+      id="regStepTwo"
+    />
+
+    <div class="register__group hidden" id="regStepThree">
+      <input
+        class="register__input"
+        type="password"
+        name="password"
+        placeholder="password"
+      />
+
+      <input
+        class="register__input"
+        type="password"
+        ,
+        placeholder="repeat password"
+      />
+    </div>
+
+    <button class="register__button" id="regButton">next</button>
+    <p class="auth-message"></p>
+  </form>
+
+  <a href="#/login">have account? <u>enter now!</u></a>
+</section>

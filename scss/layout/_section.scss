@@ -2,11 +2,21 @@
 @use "../abstracts/variables" as *;
 
 .section {
-  &__content {
-    height: 95vh;
-    width: 100%;
-    background-color: white;
-    border-radius: 10px;
+  &:first-of-type {
+    padding-top: 120px;
+  }
+
+  &__info {
+    padding: 0 0 35px 15px;
+  }
+
+  &__heading,
+  &__description {
+    width: fit-content;
+  }
+
+  &__description {
+    max-width: 500px;
   }
 
   display: flex;
@@ -15,9 +25,6 @@
 
   width: 100%;
   min-height: 100vh;
-  padding: $space-s;
-
-  &__title {
-    margin: 0 0 $space-s 25px;
-  }
+  padding-left: 10px;
+  padding-right: 10px;
 }

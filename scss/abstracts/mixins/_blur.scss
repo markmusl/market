@@ -1,0 +1,7 @@
+@use "../variables" as *;
+
+// Элемент проявляется из размытия, когда появляется на странице:
+// его вставил JS или с него сняли класс .hidden. Сами кадры лежат в _transition.scss.
+@mixin blur-in {
+  animation: blur-in $transition-page-enter backwards;
+}

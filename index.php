@@ -6,7 +6,6 @@
     <title>market</title>
     <link rel="stylesheet" href="./css/styles.css" />
 
-    <!-- favicon: чёрная для светлой темы, белая для тёмной -->
     <link
       rel="icon"
       type="image/png"
@@ -35,7 +34,6 @@
       href="./materials/branding/favicon/favicon-white-48.png?v=2"
       media="(prefers-color-scheme: dark)"
     />
-    <!-- иконка для домашнего экрана iPhone/iPad -->
     <link
       rel="apple-touch-icon"
       sizes="180x180"
@@ -43,7 +41,7 @@
     />
   </head>
 
-  <body>
+  <body class="body--entering">
     <nav class="navbar" id="navbar"></nav>
     <main class="main" id="page"></main>
     <footer class="footer" id="footer"></footer>

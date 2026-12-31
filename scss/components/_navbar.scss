@@ -1,29 +1,145 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
-// Навбар: стеклянная пилюля сверху, кнопки по краям, лого по центру
+// Навбар внизу экрана: поиск слева, ссылки по центру, вход справа.
+//
+// Содержание:
+//   1. Контейнер
+//   2. Общий стиль капсул (поиск и группы ссылок)
+//   3. Поиск
+//   4. Ссылки
+//   5. Общие элементы (иконки, кнопка)
+//   6. Адаптив
 .navbar {
-  @include pill("top");
-  justify-content: center;
-  width: auto;
-  padding-left: 25px;
+  // === 1. Контейнер ===
 
-  &__logo img {
-    @include center();
-    height: 25px;
+  // позиция
+  position: fixed;
+  // bottom: $space-s;
+  left: 0;
+  z-index: $z-navbar;
+
+  // раскладка
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+
+  // размеры
+  width: 100%;
+  padding: 20px $space-s 20px $space-s;
+
+  // фон
+  background: #ffffff;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 1) 75%
+  );
+
+  // клики проходят сквозь пустые места навбара
+  pointer-events: none;
+
+  // === 2. Общий стиль капсул ===
+
+  &__group,
+  &__search {
+    height: $navbar-height;
+
+    border-radius: $radius-pill;
+    @include glass();
+    @include blur-in();
+
+    pointer-events: auto;
+    transition: $transition-fast;
+
+    &:hover {
+      transform: scale(1.007);
+    }
   }
 
-  #savedIcon {
-    height: 25px;
+  // === 3. Поиск ===
+
+  &__search {
+    @include flex(start, center, row);
+    gap: $space-gap;
+
+    width: 100%;
+    padding: 0 $space-m;
+
+    cursor: text;
+    transition: $transition-fast;
+
+    &:focus-within {
+      background-color: $color-white;
+      border-color: $color-black;
+    }
+
+    .icon {
+      height: 20px;
+      opacity: 50%;
+    }
+  }
+
+  &__input {
+    width: 100%;
+
+    font-size: $font-size-s;
+
+    background: none;
+    border: none;
+    outline: none; // фокус показывает сама капсула
+  }
+
+  // === 4. Ссылки ===
+
+  &__group {
+    @include flex(center, center, row);
+    flex-shrink: 0;
+
+    width: fit-content;
+    padding: $space-xs;
   }
 
   &__item {
+    @include pill-item();
+    @include flex(center, center, row);
+    gap: 5px;
+
+    color: $color-black;
     border: $border-invisible;
   }
 
-  & .button {
-    opacity: 80%;
+  // === 5. Общие элементы ===
+
+  .icon {
+    height: 20px;
+  }
+
+  .button {
+    width: fit-content;
     background-color: black;
     color: white;
+  }
+
+  // === 6. Адаптив ===
+
+  // узкий экран: поиск на всю ширину, ссылки и вход под ним
+  @media (max-width: 900px) {
+    grid-template-columns: auto auto;
+    gap: $space-gap;
+
+    &__search {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+
+    &__group {
+      justify-self: start;
+    }
+
+    &__item {
+      padding: 10px 12px;
+    }
   }
 }

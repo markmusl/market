@@ -1,63 +1,97 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
+// ---------- Сетка товаров ----------
+
 .main__products {
   @include grid-columns(3);
-  gap: 3px;
+  gap: $space-xs;
 
   width: 100%;
-  height: auto;
 }
 
+///
+///
+///
+///
+
+.brands {
+  @include flex(flex-start, center);
+  overflow-y: hidden;
+  padding: 0 0 15px 0;
+  gap: 5px;
+
+  &__cover {
+    @include center();
+    left: 65%;
+    bottom: 50%;
+
+    width: 220px;
+  }
+
+  &__item {
+    position: relative;
+    @include flex(flex-end, left, column);
+    padding: 25px;
+
+    width: 300px;
+    height: 150px;
+    overflow: hidden;
+
+    flex-shrink: 0;
+    z-index: 1000;
+    border-radius: $radius-card;
+    @include hoverable();
+  }
+}
+
+///
+///
+///
+///
+
+// ---------- Карточка товара ----------
+
 .item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  @include flex(flex-start, center, column);
 
   width: 100%;
   min-height: 35px;
+  padding: 15px $space-m;
 
-  background-color: $color-gray-50;
-  border-radius: 25px;
-  padding: 15px 20px;
+  border-radius: $radius-card;
   @include hoverable();
 
-  &__info {
-    display: flex;
-    flex-direction: row;
-    * {
-      text-transform: lowercase;
+  &:hover {
+    .item__image {
+      transform: scale(1.05);
     }
   }
 
-  &__info {
-    display: flex;
-    justify-content: space-between;
+  * {
+    text-transform: lowercase;
+  }
 
+  // строки карточки: над фото и под ним
+  &__top,
+  &__info {
+    @include flex(space-between, flex-end);
     width: 100%;
   }
 
-  &__group {
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-  }
-
-  &__brand {
-    color: gray;
-  }
-
   &__image {
+    transition: $transition-fast;
     max-height: 300px;
   }
 
-  &__price {
-    background-color: rgb(235, 235, 235);
-    color: rgb(99, 99, 99);
-    border-radius: 5px;
-    font-size: 14px;
-    padding: 5px;
-    margin-top: $space-m;
+  // название и бренд
+  &__group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__brand {
+    color: $color-text-link;
   }
 
   &__specs {
@@ -65,6 +99,54 @@
 
     font-size: $font-size-xs;
     color: $color-text-muted;
+  }
+
+  // ---------- Чипы ----------
+
+  &__price {
+    @include chip(_, "primary");
+  }
+
+  &__seller {
+    @include chip(_, "secondary");
+    gap: 5px;
+  }
+
+  &__fav {
+    @include chip("circle");
+    transition: $transition-fast;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  &__seller__icon {
+    height: 15px;
+  }
+
+  // квадратная кнопка: ширина равна высоте
+  &__fav {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  &__fav__icon {
+    height: 20px;
+  }
+
+  // сердце видно при наведении на карточку; на тач-экранах наведения нет, там оно видно всегда
+  @media (hover: hover) {
+    &__fav {
+      opacity: 0;
+    }
+
+    &:hover &__fav,
+    &__fav:focus-visible,
+    &__fav.is-active {
+      opacity: 1;
+    }
   }
 }
 
